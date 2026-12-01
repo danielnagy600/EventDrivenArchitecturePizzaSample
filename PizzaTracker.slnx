@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PizzaTracker.Audit/PizzaTracker.Audit.csproj" />
+    <Project Path="src/PizzaTracker.Delivery/PizzaTracker.Delivery.csproj" />
+    <Project Path="src/PizzaTracker.Kitchen/PizzaTracker.Kitchen.csproj" />
+    <Project Path="src/PizzaTracker.OrderApi/PizzaTracker.OrderApi.csproj" />
+    <Project Path="src/PizzaTracker.Shared/PizzaTracker.Shared.csproj" />
+  </Folder>
+</Solution>

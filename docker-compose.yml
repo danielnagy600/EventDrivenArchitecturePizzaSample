@@ -1,0 +1,27 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: pizza-rabbitmq
+    ports:
+      - "5673:5672"     # AMQP – ezen beszélnek a szolgáltatások (5673, hogy ne ütközzön más RabbitMQ-val)
+      - "15673:15672"   # Management UI – http://localhost:15673 (guest / guest)
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+
+  postgres:
+    image: postgres:17
+    container_name: pizza-postgres
+    environment:
+      POSTGRES_DB: pizza
+      POSTGRES_USER: pizza
+      POSTGRES_PASSWORD: pizza
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      # Az első indításkor lefut: létrehozza a táblákat.
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+
+volumes:
+  rabbitmq-data:
+  postgres-data:
